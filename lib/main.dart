@@ -1,4 +1,7 @@
+import 'dart:isolate';
+
 import 'package:flutter/material.dart';
+import 'package:gerenciador/models/tarefa.dart';
 
 void main() {
   runApp(const MeuApp());
@@ -12,11 +15,11 @@ class MeuApp extends StatefulWidget {
 }
 
 class _MeuAppState extends State<MeuApp> {
-  final List<String> tarefas = [];
+  final List<Tarefa> tarefas = [];
   final TextEditingController _tarefas = TextEditingController();
 
   @override
-  void dispose(){
+  void dispose() {
     _tarefas.dispose();
     super.dispose();
   }
@@ -38,25 +41,52 @@ class _MeuAppState extends State<MeuApp> {
               children: [
                 const Text("Bem Vindo"),
                 const SizedBox(height: 20),
+
                 ElevatedButton(
                   onPressed: () {
                     showDialog(
                       context: context,
                       builder: (context) {
                         return AlertDialog(
-                          title: Text('Nova Tarefa'),
-                          content: TextField(controller: _tarefas,),
+                          title: const Text('Nova Tarefa'),
+                          content: TextField(controller: _tarefas),
                           actions: [
-                            ElevatedButton(onPressed: (){}, child: Text('Salvar')),
-                            ElevatedButton(onPressed: (){}, child: Text('Cancelar'))
-                          ],);
+                            ElevatedButton(
+                              onPressed: () {
+                                if (_tarefas.text.trim().isEmpty) {
+                                  return;
+                                }
+
+                                setState(() {
+                                  tarefas.add(
+                                    Tarefa(
+                                      nome: _tarefas.text.trim(),
+                                      concluido: false,
+                                    ),
+                                  );
+                                });
+
+                                _tarefas.clear();
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text('Salvar'),
+                            ),
+                            ElevatedButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text('Cancelar'),
+                            ),
+                          ],
+                        );
                       },
                     );
-
                   },
                   child: const Text('Adicionar Tarefa'),
                 ),
+
                 const SizedBox(height: 20),
+
                 Expanded(
                   child: ListView.builder(
                     itemCount: tarefas.length,
@@ -64,10 +94,26 @@ class _MeuAppState extends State<MeuApp> {
                       return Column(
                         children: [
                           ListTile(
-                            leading: Checkbox(value: false, onChanged: null),
-                            title: Text(tarefas[index]),
+                            leading: Checkbox(
+                              value: tarefas[index].concluido,
+                              onChanged: (novoValor) {
+                                setState(() {
+                                  tarefas[index].concluido = novoValor ?? false;
+                                });
+                              },
+                            ),
+                            title: Text(tarefas[index].nome),
+                            trailing: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  tarefas.removeAt(index);
+                                });
+                              },
+                              icon: const Icon(Icons.delete),
+                            ),
                           ),
-                          Divider(),
+
+                          const Divider(),
                         ],
                       );
                     },
