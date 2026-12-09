@@ -1,17 +1,15 @@
-# gerenciador
+# Gerenciador de Tarefas
 
-A new Flutter project.
+Projeto desenvolvido para aprender e praticar **Dart e Flutter**, com integração ao SQLite para armazenamento local de tarefas, permitindo adicionar, concluir e excluir atividades.
 
-## Getting Started
+## Acesse o projeto
 
-This project is a starting point for a Flutter application.
+- 🌐 [Versão Web](https://jvbmc.github.io/gerenciador/)
+- 📱 [Baixar APK](https://github.com/Jvbmc/gerenciador/releases/latest)
 
-A few resources to get you started if this is your first Flutter project:
+## Tecnologias
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter
+- Dart
+- SQLite
+- GitHub Pages
