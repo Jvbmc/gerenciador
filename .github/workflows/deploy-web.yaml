@@ -33,6 +33,9 @@ jobs:
       - name: Instalar dependências
         run: flutter pub get
 
+      - name: Rodar testes
+        run: flutter test
+
       - name: Gerar versão Web
         run: flutter build web --release --base-href /gerenciador/
 

@@ -1,0 +1,7 @@
+# Pastas geradas pelo Flutter: não contam na linguagem do repositório.
+**/android/** linguist-vendored
+**/ios/** linguist-vendored
+**/linux/** linguist-vendored
+**/macos/** linguist-vendored
+**/windows/** linguist-vendored
+**/web/** linguist-vendored
